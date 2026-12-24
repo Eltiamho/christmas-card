@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kartu Gosok Natal 2026 spesial untukmu dari keluarga Youth South 77." />
+  <title>Kartu Natalmu • Youth South 77</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,400;1,500&family=Open+Sans:wght@400;500;600;700&family=Source+Code+Pro:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="page-card">
+  <!-- Kanvas salju lembut di latar belakang -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header ringkas -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Youth South 77 Beranda">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 28 28" width="22" height="22" fill="none">
+            <path d="M14 2L16.4 10.6L25 13L16.4 15.4L14 24L11.6 15.4L3 13L11.6 10.6L14 2Z" fill="#D4A373" stroke="#1C1917" stroke-width="1.2" stroke-linejoin="round"/>
+            <circle cx="14" cy="13" r="2.2" fill="#FFFBF5"/>
+          </svg>
+        </span>
+        <span class="brand-text">
+          <span class="brand-name">Youth South 77</span>
+          <span class="brand-sub">NATAL 2026</span>
+        </span>
+      </a>
+      <span class="tag tag-forest">Edisi Natal</span>
+    </div>
+  </header>
+
+  <main>
+    <!-- Area Kartu Gosok -->
+    <section class="section card-page-section">
+      <div class="container">
+        <div class="section-head center">
+          <span class="overline">KADO NATAL &bull; YOUTH SOUTH 77</span>
+          <h1 class="section-title" id="cardPageTitle">Kartu Gosok Natalmu</h1>
+          <p class="section-subtitle">
+            Gosok lapisan perak bersalju di bawah ini dengan jari atau kursor untuk membuka pesan Natal buatmu.
+          </p>
+        </div>
+
+        <!-- Kalau dibuka tanpa nama di URL -->
+        <div class="empty-card-state" id="emptyCardState" hidden>
+          <p>Kamu belum memasukkan nama panggilanmu.</p>
+          <a href="index.html" class="btn btn-primary btn-md">Isi Nama di Beranda</a>
+        </div>
+
+        <!-- Stage Kartu Gosok -->
+        <div class="scratch-stage" id="scratchStage" hidden>
+          <div class="stage-topbar">
+            <span class="stage-label-simple" id="cardForLabel">Natal 2026</span>
+            <div class="progress-wrap" aria-live="polite">
+              <span class="progress-text" id="progressText">0% terbuka</span>
+              <div class="progress-bar" aria-hidden="true">
+                <div class="progress-fill" id="progressFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-frame" id="cardFrame">
+            <!-- Isi Kartu Ucapan (rasio 4:5) -->
+            <div class="reveal-card greeting-card" id="revealCard">
+              <div class="gc-frame-border">
+                <!-- Ornamen sudut tetap diam saat isi di-scroll -->
+                <span class="gc-corner gc-tl" aria-hidden="true"></span>
+                <span class="gc-corner gc-tr" aria-hidden="true"></span>
+                <span class="gc-corner gc-bl" aria-hidden="true"></span>
+                <span class="gc-corner gc-br" aria-hidden="true"></span>
+
+                <div class="gc-inner">
+
+                <!-- Bagian Atas -->
+                <div class="gc-top">
+                  <span class="gc-secret" id="cardSecretLabel">Pesan Rahasia buat Kamu</span>
+                  <span class="card-role-badge" id="cardRoleBadge" hidden>Sponsor &amp; Leader</span>
+                  <h2 class="gc-greeting" id="cardGreeting">Untuk Kamu, Selamat Natal 2026</h2>
+                  <p class="gc-bridge">Kiranya damai dan sukacita Natal memenuhi harimu. Ini sedikit pesan yang disiapkan khusus buatmu.</p>
+                  <p class="gc-from">Dari keluarga Youth South 77</p>
+                </div>
+
+                <div class="gc-divider" aria-hidden="true">
+                  <span class="gc-line"></span>
+                  <span class="gc-star">✦</span>
+                  <span class="gc-line"></span>
+                </div>
+
+                <!-- Julukan & Kata Kunci 2027 (ringkas, seimbang) -->
+                <div class="gc-highlights">
+                  <div class="gc-meta-item">
+                    <span class="block-label">JULUKAN</span>
+                    <div class="gc-meta-value" id="archetypeTitle">Hamba yang Setia</div>
+                  </div>
+                  <div class="gc-meta-sep" aria-hidden="true"></div>
+                  <div class="gc-meta-item">
+                    <span class="block-label">KATA KUNCI 2027</span>
+                    <div class="gc-keyword" id="keywordWord">Taat</div>
+                  </div>
+                </div>
+
+                <p class="gc-tagline" id="archetypeDesc"></p>
+
+                <!-- Ayat TB -->
+                <div class="gc-verse-box">
+                  <blockquote class="gc-verse" id="cardVerseText"></blockquote>
+                  <cite class="gc-verse-ref" id="cardVerseRef"></cite>
+                </div>
+
+                <!-- Doa Singkat -->
+                <div class="gc-prayer-wrap">
+                  <span class="block-label">DOA BUATMU</span>
+                  <p class="gc-prayer" id="cardPrayerText"></p>
+                  <p class="gc-keyword-note" id="keywordDesc" hidden></p>
+                </div>
+
+                <!-- Footer Kartu -->
+                <div class="gc-footer">
+                  <span class="gc-footer-brand">Youth South 77</span>
+                  <span class="gc-footer-dot">&bull;</span>
+                  <span class="gc-footer-blessing">God bless you</span>
+                </div>
+              </div>
+              </div>
+              <!-- Elemen ikon tersembunyi agar kompatibel dengan JS -->
+              <span id="archetypeIcon" hidden></span>
+            </div>
+
+            <!-- Lapisan Gosok Perak & Salju (Canvas) -->
+            <div class="scratch-overlay-wrap" id="scratchOverlayWrap">
+              <canvas id="scratchCanvas" class="scratch-canvas" aria-label="Area kartu gosok. Gosok dengan jari atau kursor, atau tekan tombol Buka Sekaligus."></canvas>
+              <canvas id="sparkleCanvas" class="sparkle-canvas" aria-hidden="true"></canvas>
+            </div>
+
+            <!-- Konfeti setelah kartu terbuka -->
+            <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+          </div>
+
+          <!-- Tombol aksi di bawah kartu -->
+          <div class="stage-actions">
+            <div class="pre-reveal-actions" id="preRevealActions">
+              <span class="scratch-hint">Gosok lapisan perak sampai terbuka biar pesannya muncul penuh.</span>
+              <button type="button" class="btn btn-secondary btn-sm" id="revealAllBtn">Buka Sekaligus</button>
+            </div>
+
+            <div class="post-reveal-actions" id="postRevealActions" hidden>
+              <button type="button" class="btn btn-primary btn-md" id="downloadPngBtn">
+                <svg viewBox="0 0 20 20" width="17" height="17" fill="none" aria-hidden="true">
+                  <path d="M10 3v10m0 0-4-4m4 4 4-4M4 16h12" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+                <span>Simpan Gambar (PNG)</span>
+              </button>
+              <button type="button" class="btn btn-secondary btn-md" id="copyWaBtn">Salin Pesan buat WA</button>
+              <button type="button" class="btn btn-ghost btn-md" id="rescratchBtn">Gosok Ulang</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Surat Kecil Akhir Tahun (baru muncul SETELAH kartu selesai digosok) -->
+    <section class="section section-tinted letter-section" id="letterSection" hidden>
+      <div class="container">
+        <div class="letter-card letter-reveal">
+          <span class="tag tag-sand">SURAT KECIL AKHIR TAHUN</span>
+          <h2 class="letter-title">Mari terus membangun visi &amp; bertumbuh bersama di 2027</h2>
+          <div class="letter-body">
+            <p>
+              Nggak kerasa ya, satu tahun lagi hampir selesai. Sepanjang 2026 mungkin ada banyak cerita,
+              mulai dari hari-hari yang penuh tawa, momen yang bikin kita belajar banyak, sampai musim yang terasa berat.
+            </p>
+            <p>
+              Menjelang tahun yang baru, Natal mengingatkan kita bahwa kita dipanggil bukan cuma untuk kumpul sesekali,
+              tapi untuk <span class="letter-highlight">membangun visi dan bertumbuh bersama setiap hari</span> di dalam keluarga
+              <span class="letter-highlight">Youth South 77</span>, saling menguatkan lewat doa, obrolan jujur, dan langkah kecil yang konsisten.
+            </p>
+            <p>
+              Mari bawa hati yang baru ke 2027. Apa pun musim yang ada di depan, kita melangkah bareng sebagai satu keluarga
+              yang mau terus berakar dan berbuah di dalam Kristus. God bless you!
+            </p>
+          </div>
+          <div class="letter-sign">
+            <div>
+              <div class="sign-label">Bertumbuh bersama dalam kasih,</div>
+              <div class="sign-name">Youth South 77</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">Youth South 77 &bull; Natal 2026</div>
+        <p class="footer-note">Kutipan ayat menggunakan Alkitab Terjemahan Baru (TB - LAI).</p>
+      </div>
+      <div class="footer-right">
+        <span class="mono-code">YOUTH SOUTH 77</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tombol Musik Latar Natal (lingkaran play/pause) -->
+  <div class="audio-dock" id="audioDock" aria-label="Kontrol musik latar Natal">
+    <audio id="bgMusic" src="assets/musik-natal.mp3" loop autoplay preload="auto"></audio>
+    <button type="button" class="audio-btn" id="audioToggleBtn" aria-label="Putar musik Natal" title="Putar / Jeda musik Natal">
+      <svg class="icon-play" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M6 4.5v11l9-5.5-9-5.5Z"/>
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true" hidden>
+        <rect x="5" y="4" width="3.5" height="12" rx="1"/>
+        <rect x="11.5" y="4" width="3.5" height="12" rx="1"/>
+      </svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
