@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Kartu ucapan Natal 2026 dari Iamho." />
+  <title>Natal 2026 • dari Iamho</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-home">
+  <!-- Salju jatuh lembut -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header bersih -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-title">Kartu Ucapan</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="home-main">
+    <div class="container">
+      <div class="home-grid">
+        <!-- Kolom kiri: Judul poster + Form isi nama -->
+        <div class="home-copy">
+          <span class="home-kicker">Christmas Greeting Card &bull; 25 Desember 2026</span>
+          <h1 class="home-title">
+            A Very Merry
+            <span>Christmas</span>
+          </h1>
+          <p class="home-lead">
+            Ada amplop ucapan Natal kecil dari Iamho buat kamu. Tulis namamu di bawah untuk membuka amplopnya.
+          </p>
+
+          <form id="homeNameForm" class="home-form-card" novalidate>
+            <label for="friendNameInput" class="form-label">Nama panggilanmu</label>
+            <div class="form-row">
+              <input type="text" id="friendNameInput" class="name-input" placeholder="Ketik namamu di sini..."
+                maxlength="32" autocomplete="off" aria-describedby="nameError" />
+              <button type="submit" class="btn btn-red" id="openCardBtn">
+                Buka Amplop
+              </button>
+            </div>
+            <p class="form-error" id="nameError" role="alert" hidden></p>
+          </form>
+        </div>
+
+        <!-- Kolom kanan: Ilustrasi Geometric Christmas Poster -->
+        <div class="home-poster-wrap">
+          <div class="poster-frame" aria-hidden="true">
+            <svg viewBox="0 0 420 500" class="poster-svg" xmlns="http://www.w3.org/2000/svg">
+              <!-- Latar hijau tua -->
+              <rect width="420" height="500" fill="#102C20" />
+              <!-- Panel merah kanan atas -->
+              <rect x="330" y="0" width="90" height="260" fill="#8E211C" />
+              <!-- Lingkaran krem belakang -->
+              <circle cx="380" cy="240" r="90" fill="#F2EAD5" />
+              <!-- Lingkaran hijau gelap kanan atas -->
+              <circle cx="320" cy="40" r="110" fill="#0B2218" opacity="0.7" />
+
+              <!-- Ornamen menggantung emas & merah -->
+              <g class="sway">
+                <line x1="258" y1="0" x2="258" y2="68" stroke="#C9A86A" stroke-width="1.5" />
+                <rect x="252" y="64" width="12" height="6" rx="1" fill="#C9A86A" />
+                <circle cx="258" cy="94" r="26" fill="#C9A86A" />
+              </g>
+              <g class="sway s2">
+                <line x1="312" y1="0" x2="312" y2="108" stroke="#C9A86A" stroke-width="1.5" />
+                <rect x="306" y="104" width="12" height="6" rx="1" fill="#C9A86A" />
+                <circle cx="312" cy="142" r="34" fill="#9B2620" />
+                <path d="M294 114 Q312 142 294 170" fill="none" stroke="#F2EAD5" stroke-width="1" opacity="0.5" />
+                <path d="M312 108 L312 176" fill="none" stroke="#F2EAD5" stroke-width="1" opacity="0.5" />
+                <path d="M330 114 Q312 142 330 170" fill="none" stroke="#F2EAD5" stroke-width="1" opacity="0.5" />
+              </g>
+
+              <!-- Bintang kecil kiri atas -->
+              <g class="twinkle">
+                <path d="M58 26 L62 46 L82 50 L62 54 L58 74 L54 54 L34 50 L54 46 Z" fill="#C9A86A" />
+              </g>
+
+              <!-- Bintang utama di atas pohon -->
+              <g class="twinkle d1">
+                <path d="M268 158 L275 190 L306 196 L275 202 L268 234 L261 202 L230 196 L261 190 Z" fill="#DFC286" />
+              </g>
+
+              <!-- Lingkaran merah & krem kiri -->
+              <circle cx="80" cy="340" r="130" fill="#8E211C" />
+              <circle cx="62" cy="378" r="108" fill="#F2EAD5" />
+              <circle cx="155" cy="285" r="22" fill="#C9A86A" class="twinkle d2" />
+
+              <!-- Pohon kecil kiri -->
+              <g fill="#102C20">
+                <polygon points="48,300 26,380 70,380" />
+                <polygon points="90,320 72,390 108,390" />
+                <polygon points="122,338 108,395 136,395" />
+              </g>
+
+              <!-- Bukit hijau -->
+              <path d="M0 392 Q130 340 270 390 T420 375 L420 500 L0 500 Z" fill="#1A4431" />
+              <path d="M0 432 Q150 385 300 430 T420 412 L420 500 L0 500 Z" fill="#102C20" />
+              <ellipse cx="260" cy="500" rx="190" ry="70" fill="#8E211C" />
+
+              <!-- Pohon Natal Geometri Kanan -->
+              <g>
+                <polygon points="268,236 268,302 222,302" fill="#F2EAD5" />
+                <polygon points="268,236 314,302 268,302" fill="#194230" />
+                <polygon points="268,284 268,358 198,358" fill="#194230" />
+                <polygon points="268,284 338,358 268,358" fill="#F2EAD5" />
+                <polygon points="268,336 268,424 176,424" fill="#8E211C" />
+                <polygon points="268,336 360,424 268,424" fill="#194230" />
+                <!-- Batang / kado geometri -->
+                <rect x="242" y="424" width="52" height="58" fill="#8E211C" />
+                <rect x="294" y="424" width="44" height="58" fill="#0E291D" />
+                <line x1="306" y1="424" x2="306" y2="482" stroke="#C9A86A" stroke-width="2" />
+                <line x1="316" y1="424" x2="316" y2="482" stroke="#C9A86A" stroke-width="2" />
+                <line x1="326" y1="424" x2="326" y2="482" stroke="#C9A86A" stroke-width="2" />
+              </g>
+
+              <!-- Teks kecil editorial di poster -->
+              <text x="26" y="138" font-family="Playfair Display, Georgia, serif" font-size="30" font-weight="700"
+                fill="#F2EAD5">Peace,</text>
+              <text x="26" y="172" font-family="Playfair Display, Georgia, serif" font-size="30" font-weight="700"
+                fill="#DFC286">Joy &amp;</text>
+              <text x="26" y="206" font-family="Playfair Display, Georgia, serif" font-size="30" font-weight="700"
+                fill="#F2EAD5">Hope.</text>
+              <text x="26" y="234" font-family="Fira Code, monospace" font-size="11" fill="#C9A86A"
+                letter-spacing="0.1em">25 DES 2026</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <!-- Ayat Natal di akhir homepage -->
+      <div class="home-verse-strip">
+        <span class="home-verse-label">Ayat Natal &bull; Lukas 2:10&ndash;11 (TB)</span>
+        <blockquote class="home-verse-text">
+          &ldquo;Jangan takut, sebab sesungguhnya aku memberitakan kepadamu kesukaan besar untuk seluruh bangsa:
+          Hari ini telah lahir bagimu Juruselamat, yaitu Kristus, Tuhan, di kota Daud.&rdquo;
+        </blockquote>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Selamat Natal 2026 &amp; Tahun Baru 2027</span>
+      <span class="footer-mono">from Iamho</span>
+    </div>
+  </footer>
+
+  <!-- Tombol Musik Lingkaran -->
+  <div class="audio-dock" aria-label="Kontrol musik Natal">
+    <audio id="bgMusic" src="assets/musik-natal.mp3" loop autoplay preload="auto"></audio>
+    <button type="button" class="audio-btn" id="audioToggleBtn" aria-label="Putar musik Natal"
+      title="Putar / Jeda musik Natal">
+      <svg class="icon-play" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M6 4.5v11l9-5.5-9-5.5Z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <rect x="5" y="4" width="3.5" height="12" rx="1" />
+        <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

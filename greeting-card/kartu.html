@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Amplop ucapan Natal 2026 dari Iamho." />
+  <title>Amplop Natalmu • dari Iamho</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap"
+    rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="page-envelope">
+  <!-- Salju jatuh lembut -->
+  <canvas id="snowCanvas" class="snow-canvas" aria-hidden="true"></canvas>
+  <canvas id="confettiCanvas" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <!-- Header bersih -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-star" aria-hidden="true">✦</span>
+        <span class="brand-title">Merry Christmas</span>
+      </a>
+    </div>
+  </header>
+
+  <main class="env-main">
+    <div class="container" style="display:flex; flex-direction:column; align-items:center;">
+      <!-- State jika dibuka tanpa nama -->
+      <div class="empty-card" id="emptyState" hidden>
+        <h1 class="env-title" style="margin-bottom:10px;">Nama belum diisi</h1>
+        <p class="env-hint" style="margin-bottom:18px;">Kembali ke beranda untuk menuliskan namamu terlebih dulu.</p>
+        <a href="index.html" class="btn btn-gold">Isi Nama</a>
+      </div>
+
+      <!-- Heading -->
+      <div class="env-heading" id="envHeading" hidden>
+        <span class="env-kicker">Surat Spesial Natal</span>
+        <h1 class="env-title" id="envPageTitle">Ada Amplop Buatmu</h1>
+        <p class="env-hint" id="envHint">Ketuk segel atau amplop di bawah untuk membukanya.</p>
+      </div>
+
+      <!-- Stage Amplop -->
+      <div class="envelope-stage" id="envelopeStage" hidden>
+        <!-- Amplop tertutup / animasi membuka -->
+        <div class="envelope-wrapper" id="envelopeWrapper" role="button" tabindex="0"
+          aria-label="Buka amplop ucapan Natal">
+          <div class="envelope-back"></div>
+
+          <!-- Kartu mini yang menyembul saat tutup terbuka -->
+          <div class="envelope-peek-card">
+            <span class="envelope-peek-title" id="peekGreeting">Selamat Natal</span>
+            <span class="envelope-peek-sub">dari Iamho</span>
+          </div>
+
+          <div class="envelope-front">
+            <div class="airmail-stripe" aria-hidden="true"></div>
+            <div class="env-stamp" aria-hidden="true">
+              <span class="env-stamp-big">25</span>
+              <span>DES 26</span>
+            </div>
+            <div class="env-to-label">
+              <span class="env-to-small">Untuk</span>
+              <span class="env-to-name" id="envToName">Kamu</span>
+            </div>
+          </div>
+
+          <div class="envelope-flap" aria-hidden="true"></div>
+          <button type="button" class="wax-seal" id="openSealBtn" aria-label="Buka segel amplop">
+            Buka
+          </button>
+        </div>
+
+        <!-- Kartu Ucapan Postage-Stamp 4:5 (muncul keluar setelah amplop dibuka) -->
+        <div class="letter-reveal-wrap" id="letterRevealWrap" hidden>
+          <div class="stamp-card" id="stampCard">
+            <div class="stamp-card-inner">
+              <div class="stamp-scroll">
+                <span class="sc-top-star" aria-hidden="true">✦</span>
+                <span class="sc-kicker" id="scKicker">Pesan Natal buat Kamu</span>
+                <h2 class="sc-greeting" id="scGreeting">Untuk Kamu, Selamat Natal 2026</h2>
+                <span class="sc-pill">25 Desember 2026 &bull; dari Iamho</span>
+
+                <div class="sc-meta-grid">
+                  <div>
+                    <span class="sc-meta-label">Julukan</span>
+                    <span class="sc-meta-value" id="scArchetype">Pembawa Tenang</span>
+                  </div>
+                  <div class="sc-meta-sep" aria-hidden="true"></div>
+                  <div>
+                    <span class="sc-meta-label">Kata Kunci 2027</span>
+                    <span class="sc-meta-value" id="scKeyword">Tenang</span>
+                  </div>
+                </div>
+
+                <p class="sc-message" id="scMessage"></p>
+
+                <div class="sc-verse-box">
+                  <blockquote class="sc-verse" id="scVerseText"></blockquote>
+                  <cite class="sc-verse-ref" id="scVerseRef"></cite>
+                </div>
+
+                <div class="sc-wish-wrap">
+                  <span class="sc-meta-label">Harapan Buat 2027</span>
+                  <p class="sc-wish" id="scWish"></p>
+                </div>
+
+                <div class="sc-footer">from Iamho &bull; God bless you</div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-actions">
+            <button type="button" class="btn btn-gold" id="downloadPngBtn">Simpan Kartu Ucapan</button>
+            <button type="button" class="btn btn-outline-cream" id="replayEnvBtn">Tutup Amplop</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Selamat Natal 2026 &amp; Tahun Baru 2027</span>
+      <span class="footer-mono">from Iamho</span>
+    </div>
+  </footer>
+
+  <!-- Tombol Musik Lingkaran -->
+  <div class="audio-dock" aria-label="Kontrol musik Natal">
+    <audio id="bgMusic" src="assets/musik-natal.mp3" loop autoplay preload="auto"></audio>
+    <button type="button" class="audio-btn" id="audioToggleBtn" aria-label="Putar musik Natal"
+      title="Putar / Jeda musik Natal">
+      <svg class="icon-play" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <path d="M6 4.5v11l9-5.5-9-5.5Z" />
+      </svg>
+      <svg class="icon-pause" viewBox="0 0 20 20" width="20" height="20" fill="currentColor" aria-hidden="true">
+        <rect x="5" y="4" width="3.5" height="12" rx="1" />
+        <rect x="11.5" y="4" width="3.5" height="12" rx="1" />
+      </svg>
+    </button>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>
